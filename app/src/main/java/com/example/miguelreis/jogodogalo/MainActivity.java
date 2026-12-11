@@ -5,10 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -54,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent3 = new Intent();
                 intent3.setClass(MainActivity.this, UltimosJogosActivity.class);
                 startActivity(intent3);
+                return true;
 
 
             default:
@@ -168,7 +166,7 @@ public class MainActivity extends AppCompatActivity {
 
         jogo.definirSimboloInicial(simboloinicial.charAt(0));
 
-        if(simboloinicial == "X") {
+        if (simboloinicial.equals("X")) {
 
             jog1 = sharedPref.getString("jogador1", "Tótó 1");
             jog2 = sharedPref.getString("jogador2", "Tótó 2");

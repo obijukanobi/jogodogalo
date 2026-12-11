@@ -51,17 +51,17 @@ public class UltimosJogosActivity  extends ListActivity {
 
                 //resultado
                 TextView textores = (TextView) view.findViewById(R.id.textoresultado);
-                String textores_bd = cursor.getString(cursor.getColumnIndex("tresultado"));
+                String textores_bd = cursor.getString(cursor.getColumnIndexOrThrow("tresultado"));
                 textores.setText(textores_bd);
 
                 //nome
                 TextView vencedor = (TextView) view.findViewById(R.id.jogador);
-                String vencedor_bd = cursor.getString(cursor.getColumnIndex("jogador"));
+                String vencedor_bd = cursor.getString(cursor.getColumnIndexOrThrow("jogador"));
                 vencedor.setText(vencedor_bd);
 
 
                 //imagem
-                String textoimagem = cursor.getString(cursor.getColumnIndex("nome_imagem"));
+                String textoimagem = cursor.getString(cursor.getColumnIndexOrThrow("nome_imagem"));
                 ImageView imagem = (ImageView) view.findViewById(R.id.imagemresultado);
 
                 if (textoimagem.equals("bola"))
@@ -73,7 +73,7 @@ public class UltimosJogosActivity  extends ListActivity {
 
                 //tempo
                 TextView textotempo = (TextView) view.findViewById(R.id.textodata);
-                long tempomilis = cursor.getLong(cursor.getColumnIndex("tempo"));
+                long tempomilis = cursor.getLong(cursor.getColumnIndexOrThrow("tempo"));
 
                 Date tempodate = new Date(tempomilis);
                 SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy hh:mm");
@@ -108,7 +108,7 @@ public class UltimosJogosActivity  extends ListActivity {
 
                     public void onClick(DialogInterface dialog, int id) {
                         c.moveToPosition(position);
-                        int idjogo = c.getInt(c.getColumnIndex("_id"));
+                        int idjogo = c.getInt(c.getColumnIndexOrThrow("_id"));
                         bd.consultaEscrita("delete from jogos where _id = " + idjogo);
                         c = bd.consultaLeitura("select * from jogos");
                         ca.changeCursor(c);
@@ -145,7 +145,7 @@ public class UltimosJogosActivity  extends ListActivity {
         AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) menuInfo;
         c.moveToPosition(info.position);
 
-        long tempomilis = c.getLong(c.getColumnIndex("tempo"));
+        long tempomilis = c.getLong(c.getColumnIndexOrThrow("tempo"));
 
         Date tempodate = new Date (tempomilis);
         SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy hh:mm");
@@ -165,11 +165,11 @@ public class UltimosJogosActivity  extends ListActivity {
                 Intent intent = new Intent();
                 intent.setClass(UltimosJogosActivity.this, DetalhesJogosActivity.class);
 
-                String textores_bd = c.getString(c.getColumnIndex("tresultado"));
-                String textoimagem = c.getString(c.getColumnIndex("nome_imagem"));
-                int num_jogo = c.getInt(c.getColumnIndex("_id"));
+                String textores_bd = c.getString(c.getColumnIndexOrThrow("tresultado"));
+                String textoimagem = c.getString(c.getColumnIndexOrThrow("nome_imagem"));
+                int num_jogo = c.getInt(c.getColumnIndexOrThrow("_id"));
 
-                long tempomilis = c.getLong(c.getColumnIndex("tempo"));
+                long tempomilis = c.getLong(c.getColumnIndexOrThrow("tempo"));
                 Date tempodate = new Date (tempomilis);
                 SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyyy hh:mm");
 
@@ -181,7 +181,7 @@ public class UltimosJogosActivity  extends ListActivity {
                 startActivity(intent);
                 break;
             case 1:
-                int idjogo = c.getInt(c.getColumnIndex("_id"));
+                int idjogo = c.getInt(c.getColumnIndexOrThrow("_id"));
                 bd.consultaEscrita("delete from jogos where _id = " + idjogo);
                 c = bd.consultaLeitura("select * from jogos");
                 ca.changeCursor(c);

@@ -1,0 +1,11 @@
+<resources>
+    <!-- Android 15 força o modo "edge-to-edge" em apps com targetSdk 35.
+         Os layouts originais não estão preparados para isso, por isso mantemos
+         o comportamento clássico (barra de estado e de navegação separadas). -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

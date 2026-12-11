@@ -35,28 +35,26 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected (MenuItem item){
-        switch (item.getItemId()){
-            case R.id.menu_regras:
-                Intent intent = new Intent();
-                intent.setClass(MainActivity.this, RegrasActivity.class);
-                startActivity(intent);
-                return true;
-
-            case R.id.definicoes:
-                Intent intent2 = new Intent();
-                intent2.setClass(MainActivity.this, SettingsActivity.class);
-                startActivity(intent2);
-                return true;
-            case R.id.menu_ultimos_jogos:
-                Intent intent3 = new Intent();
-                intent3.setClass(MainActivity.this, UltimosJogosActivity.class);
-                startActivity(intent3);
-                return true;
-
-
-            default:
-                return super.onOptionsItemSelected(item);
+        // Desde o Android Gradle Plugin 8 os R.id não são constantes,
+        // por isso usa-se if/else em vez de switch.
+        int id = item.getItemId();
+        if (id == R.id.menu_regras) {
+            Intent intent = new Intent();
+            intent.setClass(MainActivity.this, RegrasActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.definicoes) {
+            Intent intent2 = new Intent();
+            intent2.setClass(MainActivity.this, SettingsActivity.class);
+            startActivity(intent2);
+            return true;
+        } else if (id == R.id.menu_ultimos_jogos) {
+            Intent intent3 = new Intent();
+            intent3.setClass(MainActivity.this, UltimosJogosActivity.class);
+            startActivity(intent3);
+            return true;
         }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
